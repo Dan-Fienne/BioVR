@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="provr-api-prefix" content="{{ api_prefix }}">
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="{{ static_url }}/styles/home.css?v={{ app_version }}">
+    <script type="importmap">{{ import_map_json | safe }}</script>
+    <script type="module" src="{{ static_url }}/home/bootstrap.js?v={{ app_version }}"></script>
+  </head>
+  <body>
+    <div class="home-page" data-home-root hidden>
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="wordmark" href="/home">{{ app_name }}</a>
+          <p class="header-context">Molecular workspace</p>
+          <details class="account-menu" data-account-menu>
+            <summary aria-label="Account menu">
+              <span data-account-initial>U</span>
+            </summary>
+            <div class="account-popover">
+              <p>Signed in as</p>
+              <strong data-account-name></strong>
+              <div class="popover-divider"></div>
+              <button type="button" data-sign-out>Sign Out</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main>
+        <section class="launch-section" aria-labelledby="home-heading">
+          <div class="launch-copy">
+            <p class="eyebrow">Immersive molecular research</p>
+            <h1 id="home-heading">Enter the molecule.</h1>
+            <p>Create a new design path, restore a snapshot, or choose a saved structure below. ProVR keeps the research entry focused on the molecular world.</p>
+            <div class="launch-actions">
+              <button class="primary-button launch-primary" type="button" data-start-design>
+                <span aria-hidden="true">+</span>
+                <span data-start-design-label>Start a New Design</span>
+              </button>
+              <button class="launch-secondary" type="button" data-open-snapshot>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5.5 8.5h4l1.5 2h7.5v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"></path>
+                </svg>
+                <span data-open-snapshot-label>Open Snapshot</span>
+              </button>
+              <input type="file" accept=".provr" hidden data-snapshot-input>
+            </div>
+          </div>
+
+          <div class="launch-visual" aria-hidden="true">
+            <img src="{{ static_url }}/images/provr-protein-line.png" alt="">
+          </div>
+        </section>
+
+        <section class="library" aria-labelledby="structures-heading">
+          <div class="library-heading">
+            <div>
+              <div class="library-title-row">
+                <h2 id="structures-heading">Your Structures</h2>
+                <span class="structure-count" data-structure-count hidden></span>
+              </div>
+              <p class="library-description">Structures stored in your ProVR account.</p>
+            </div>
+
+            <div class="library-controls">
+              <div class="library-tools" data-library-tools hidden>
+                <label class="search-field">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="6.5"></circle>
+                    <path d="m16 16 4 4"></path>
+                  </svg>
+                  <span class="visually-hidden">Search structures</span>
+                  <input type="search" placeholder="Search" data-search>
+                </label>
+                <label class="sort-field" data-sort-field hidden>
+                  <span class="visually-hidden">Sort structures</span>
+                  <select data-sort>
+                    <option value="recent">Recently added</option>
+                    <option value="name">Name</option>
+                    <option value="size">File size</option>
+                  </select>
+                </label>
+              </div>
+
+              <button class="upload-button" type="button" data-open-upload>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"></path>
+                  <path d="M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3"></path>
+                </svg>
+                Upload
+              </button>
+            </div>
+          </div>
+
+          <div class="loading-state" data-library-loading aria-live="polite">
+            <span class="loading-pulse" aria-hidden="true"></span>
+            Preparing your structures…
+          </div>
+
+          <div class="structure-grid" data-structure-grid></div>
+
+          <section class="empty-library" data-empty-library hidden>
+            <div class="empty-symbol" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M10 5.5h8l4 4V26.5H10z"></path>
+                <path d="M18 5.5v4h4"></path>
+              </svg>
+            </div>
+            <h3>No structures yet</h3>
+            <p>Upload a PDB or CIF when you want to begin from an existing structure.</p>
+            <button class="secondary-button" type="button" data-empty-upload>Upload Structure</button>
+          </section>
+        </section>
+      </main>
+
+      <dialog class="sheet-dialog" data-upload-dialog>
+        <form method="dialog" class="dialog-surface" data-upload-form>
+          <div class="dialog-heading">
+            <div>
+              <p class="eyebrow">Add to your account</p>
+              <h2>Upload structures</h2>
+              <p>Choose PDB, ENT, CIF, or mmCIF files.</p>
+            </div>
+            <button class="close-button" value="cancel" aria-label="Close">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+            </button>
+          </div>
+          <label class="drop-zone" data-drop-zone>
+            <input type="file" accept=".pdb,.ent,.cif,.mmcif" multiple hidden data-upload-input>
+            <span class="drop-zone-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path d="M14 18V5m0 0L9.5 9.5M14 5l4.5 4.5"></path>
+                <path d="M5 17v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"></path>
+              </svg>
+            </span>
+            <strong>Choose structure files</strong>
+            <span>or drag them here from your computer</span>
+          </label>
+          <div class="upload-queue" data-upload-queue></div>
+          <div class="dialog-actions">
+            <button class="text-button" value="cancel">Cancel</button>
+            <button class="primary-button compact" type="submit" data-upload-submit disabled>
+              Upload
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="sheet-dialog compact-dialog" data-rename-dialog>
+        <form method="dialog" class="dialog-surface" data-rename-form>
+          <div class="dialog-heading">
+            <div>
+              <p class="eyebrow">Structure name</p>
+              <h2>Rename structure</h2>
+            </div>
+            <button class="close-button" value="cancel" aria-label="Close">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+            </button>
+          </div>
+          <label class="field">
+            <span>Filename</span>
+            <input type="text" data-rename-input required>
+          </label>
+          <p class="dialog-error" data-rename-error role="alert"></p>
+          <div class="dialog-actions">
+            <button class="text-button" value="cancel">Cancel</button>
+            <button class="primary-button compact" type="submit">Rename</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="sheet-dialog compact-dialog" data-delete-dialog>
+        <form method="dialog" class="dialog-surface" data-delete-form>
+          <div class="dialog-heading">
+            <div>
+              <p class="eyebrow">Remove from your account</p>
+              <h2>Delete structure?</h2>
+            </div>
+          </div>
+          <p class="delete-copy">
+            <strong data-delete-filename></strong> will be removed from your ProVR account.
+            Downloaded snapshots are not affected.
+          </p>
+          <p class="dialog-error" data-delete-error role="alert"></p>
+          <div class="dialog-actions">
+            <button class="text-button" value="cancel">Cancel</button>
+            <button class="danger-button" type="submit">Delete</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div class="toast" data-toast hidden role="status" aria-live="polite"></div>
+    </div>
+
+    <section class="home-vr-runtime" data-home-vr-runtime aria-hidden="true">
+      <div class="home-vr-application" data-provr-root data-application-state="created">
+        <div class="home-vr-canvas-host" data-molecular-canvas-host></div>
+        <p data-canvas-fallback hidden></p>
+        <p data-canvas-notice data-state="working"></p>
+        <span data-status-text></span>
+        <span data-status-badge data-state="created"></span>
+        <span data-app-state>Created</span>
+        <span data-runtime-capability>Preparing immersive runtime</span>
+      </div>
+    </section>
+  </body>
+</html>

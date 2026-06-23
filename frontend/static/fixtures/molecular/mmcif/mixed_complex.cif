@@ -1,0 +1,73 @@
+data_PVR3
+_entry.id PVR3
+_struct.title 'ProVR mmCIF mixed complex fixture'
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+1 'polypeptide(L)'
+2 polydeoxyribonucleotide
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+A 1
+D 2
+L 3
+W 4
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.auth_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.auth_comp_id
+_atom_site.label_asym_id
+_atom_site.auth_asym_id
+_atom_site.label_seq_id
+_atom_site.auth_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_PDB_model_num
+ATOM 1 N N N . ALA ALA A A 1 1 ? 0.000 0.000 0.000 1.00 10.0 1
+ATOM 2 C CA CA . ALA ALA A A 1 1 ? 1.450 0.000 0.000 1.00 10.0 1
+ATOM 3 C C C . ALA ALA A A 1 1 ? 2.050 1.350 0.000 1.00 10.0 1
+ATOM 4 N N N . GLY GLY A A 2 2 ? 3.300 1.350 0.000 1.00 11.0 1
+ATOM 5 C CA CA A GLY GLY A A 2 2 ? 4.000 2.550 0.000 0.70 12.0 1
+ATOM 6 C CA CA B GLY GLY A A 2 2 ? 4.100 2.650 0.200 0.30 13.0 1
+ATOM 7 P P P . DA DA D D 1 1 ? 0.000 5.000 0.000 1.00 15.0 1
+ATOM 8 O "O3'" "O3'" . DA DA D D 1 1 ? 1.400 5.000 0.000 1.00 15.0 1
+ATOM 9 P P P . DT DT D D 2 2 ? 4.000 5.000 0.000 1.00 15.0 1
+HETATM 10 C C1 C1 . LIG LIG L L . 10 ? 8.000 0.000 0.000 1.00 18.0 1
+HETATM 11 O O1 O1 . LIG LIG L L . 10 ? 9.200 0.000 0.000 1.00 18.0 1
+HETATM 12 O O O . HOH HOH W W . 1 ? 11.000 2.000 0.000 1.00 25.0 1
+loop_
+_struct_conn.id
+_struct_conn.conn_type_id
+_struct_conn.ptnr1_label_asym_id
+_struct_conn.ptnr1_auth_seq_id
+_struct_conn.ptnr1_label_atom_id
+_struct_conn.ptnr2_label_asym_id
+_struct_conn.ptnr2_auth_seq_id
+_struct_conn.ptnr2_label_atom_id
+_struct_conn.pdbx_value_order
+c1 covale L 10 C1 L 10 O1 sing
+loop_
+_chem_comp_bond.comp_id
+_chem_comp_bond.atom_id_1
+_chem_comp_bond.atom_id_2
+_chem_comp_bond.value_order
+LIG C1 O1 sing
+loop_
+_struct_conf.id
+_struct_conf.conf_type_id
+_struct_conf.beg_auth_asym_id
+_struct_conf.beg_auth_seq_id
+_struct_conf.end_auth_asym_id
+_struct_conf.end_auth_seq_id
+h1 HELX_P A 1 A 2
+#

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="provr-api-prefix" content="{{ api_prefix }}">
+    <title>Sign in · {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ static_url }}/styles/auth.css">
+    <script type="module" src="{{ static_url }}/authentication/bootstrap.js"></script>
+  </head>
+  <body>
+    <main class="auth-page" data-auth-root data-mode="login">
+      <section class="auth-experience" aria-labelledby="auth-product-name">
+        <a class="wordmark" href="/" id="auth-product-name">{{ app_name }}</a>
+
+        <div class="protein-hero" aria-hidden="true">
+          <img src="{{ static_url }}/images/provr-protein-line.png" alt="">
+        </div>
+
+        <div class="experience-copy">
+          <p class="experience-kicker">Spatial protein engineering</p>
+          <h1 data-auth-headline>Work directly with structure.</h1>
+          <p class="experience-description" data-auth-description>
+            Design, explore and refine in one continuous molecular workspace.
+          </p>
+        </div>
+      </section>
+
+      <section class="auth-panel" aria-label="ProVR account">
+        <div class="mobile-brand">
+          <span>{{ app_name }}</span>
+          <img src="{{ static_url }}/images/provr-protein-line.png" alt="" aria-hidden="true">
+        </div>
+
+        <div class="auth-panel-heading">
+          <p class="eyebrow" data-auth-eyebrow>Welcome back</p>
+          <h2 data-auth-title>Sign in to ProVR</h2>
+          <p class="panel-description" data-auth-panel-description>
+            Your structures and workspace are ready when you are.
+          </p>
+        </div>
+
+        <form class="auth-form" data-auth-form novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input
+              name="username"
+              type="text"
+              autocomplete="username"
+              inputmode="text"
+              spellcheck="false"
+              required
+              data-username
+            >
+            <small class="field-error" data-error-for="username"></small>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <span class="password-field">
+              <input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                data-password
+              >
+              <button class="password-visibility" type="button" data-password-visibility>
+                Show
+              </button>
+            </span>
+            <small class="field-error" data-error-for="password"></small>
+          </label>
+
+          <label class="field confirmation-field" data-confirmation-field hidden>
+            <span>Confirm password</span>
+            <input
+              name="password_confirmation"
+              type="password"
+              autocomplete="new-password"
+              data-password-confirmation
+            >
+            <small class="field-error" data-error-for="password_confirmation"></small>
+          </label>
+
+          <p class="form-error" data-form-error role="alert" aria-live="polite"></p>
+
+          <button class="primary-button" type="submit" data-auth-submit>
+            Sign In
+          </button>
+        </form>
+
+        <p class="mode-prompt">
+          <span data-mode-question>New to ProVR?</span>
+          <button type="button" data-mode-toggle>Create account</button>
+        </p>
+
+        <p class="privacy-note">By continuing, you agree to use ProVR for authorized research work.</p>
+      </section>
+
+      <p class="auth-footnote">ProVR {{ app_version }}</p>
+    </main>
+  </body>
+</html>

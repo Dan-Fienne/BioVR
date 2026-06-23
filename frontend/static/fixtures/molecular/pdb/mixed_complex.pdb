@@ -1,0 +1,29 @@
+HEADER    PROTEIN-DNA-LIGAND COMPLEX             01-JAN-26   PVR1
+TITLE     PROVR MIXED MOLECULAR STRUCTURE FIXTURE
+HELIX      H1      A    1           2                                           
+ATOM      1 N    ALA A   1       0.000   0.000   0.000  1.00 10.00           N  
+ATOM      2 CA   ALA A   1       1.450   0.000   0.000  1.00 10.00           C  
+ATOM      3 C    ALA A   1       2.050   1.350   0.000  1.00 10.00           C  
+ATOM      4 O    ALA A   1       1.450   2.350   0.000  1.00 10.00           O  
+ATOM      5 N    GLY A   2       3.300   1.350   0.000  1.00 11.00           N  
+ATOM      6 CA  AGLY A   2       4.000   2.550   0.000  0.60 12.00           C  
+ATOM      7 CA  BGLY A   2       4.100   2.650   0.200  0.40 13.00           C  
+ATOM      8 C    GLY A   2       5.450   2.200   0.000  1.00 11.00           C  
+ATOM      9 O    GLY A   2       6.100   3.150   0.000  1.00 11.00           O  
+ATOM     10 P     DA D   1       0.000   5.000   0.000  1.00 15.00           P  
+ATOM     11 O3'   DA D   1       1.400   5.000   0.000  1.00 15.00           O  
+ATOM     12 C4'   DA D   1       0.700   6.200   0.000  1.00 15.00           C  
+ATOM     13 N1    DA D   1       0.700   7.400   0.000  1.00 15.00           N  
+ATOM     14 P     DT D   2       4.000   5.000   0.000  1.00 15.00           P  
+ATOM     15 O3'   DT D   2       5.400   5.000   0.000  1.00 15.00           O  
+ATOM     16 C4'   DT D   2       4.700   6.200   0.000  1.00 15.00           C  
+ATOM     17 N1    DT D   2       4.700   7.400   0.000  1.00 15.00           N  
+HETATM   18 C1   LIG L  10       8.000   0.000   0.000  1.00 18.00           C  
+HETATM   19 O1   LIG L  10       9.200   0.000   0.000  1.00 18.00           O  
+HETATM   20 N1   LIG L  10       8.000   1.300   0.000  1.00 18.00           N  
+HETATM   21 ZN    ZN Z   1      10.000   2.000   0.000  1.00 20.00          ZN2+
+HETATM   22 O    HOH W   1      11.000   2.000   0.000  1.00 25.00           O  
+CONECT   18   19   20
+CONECT   19   18
+CONECT   21   19
+END

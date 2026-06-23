@@ -1,0 +1,6 @@
+HEADER    INSERTION CODE FIXTURE
+ATOM      1 N    GLY A  42       0.000   0.000   0.000  1.00 10.00           N  
+ATOM      2 CA   GLY A  42       1.400   0.000   0.000  1.00 10.00           C  
+ATOM      3 N    ALA A  42A      2.800   0.000   0.000  1.00 10.00           N  
+ATOM      4 CA   ALA A  42A      4.200   0.000   0.000  1.00 10.00           C  
+END

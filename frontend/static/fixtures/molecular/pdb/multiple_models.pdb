@@ -1,0 +1,10 @@
+HEADER    MULTIPLE MODEL FIXTURE                  01-JAN-26   PVR2
+MODEL        1
+ATOM      1 N    GLY A   1       0.000   0.000   0.000  1.00 10.00           N  
+ATOM      2 CA   GLY A   1       1.400   0.000   0.000  1.00 10.00           C  
+ENDMDL
+MODEL        2
+ATOM      1 N    GLY A   1       5.000   0.000   0.000  1.00 10.00           N  
+ATOM      2 CA   GLY A   1       6.400   0.000   0.000  1.00 10.00           C  
+ENDMDL
+END

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>ProVR representation browser tests</title>
+    <style>
+      html, body { margin: 0; background: #071014; color: white; }
+      #canvas-host { width: 960px; height: 640px; }
+    </style>
+    <script type="importmap">
+      {"imports":{"three":"../../libs/three/r184/three.module.js","three/addons/":"../../libs/three/r184/addons/"}}
+    </script>
+  </head>
+  <body>
+    <div id="canvas-host"></div>
+    <pre id="result" data-status="running">RUNNING</pre>
+    <script type="module" src="./suite.js"></script>
+  </body>
+</html>

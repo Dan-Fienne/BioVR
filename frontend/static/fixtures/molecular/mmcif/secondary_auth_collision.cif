@@ -1,0 +1,62 @@
+data_SECONDARY_AUTH_COLLISION
+_entry.id SECONDARY_AUTH_COLLISION
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+1 'polypeptide(L)'
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+A 1
+L 2
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.auth_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.auth_comp_id
+_atom_site.label_asym_id
+_atom_site.auth_asym_id
+_atom_site.label_seq_id
+_atom_site.auth_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_PDB_model_num
+ATOM   1 N N  N  . ALA ALA A X 1 1 ? 0.000 0.000 0.000 1.00 10.0 1
+ATOM   2 C CA CA . ALA ALA A X 1 1 ? 1.450 0.000 0.000 1.00 10.0 1
+ATOM   3 C C  C  . ALA ALA A X 1 1 ? 2.050 1.350 0.000 1.00 10.0 1
+ATOM   4 N N  N  . GLY GLY A X 2 2 ? 3.300 1.350 0.000 1.00 10.0 1
+ATOM   5 C CA CA . GLY GLY A X 2 2 ? 4.000 2.550 0.000 1.00 10.0 1
+ATOM   6 C C  C  . GLY GLY A X 2 2 ? 5.450 2.550 0.000 1.00 10.0 1
+HETATM 7 C C1 C1 . LIG LIG L X . 1 ? 8.000 0.000 0.000 1.00 15.0 1
+loop_
+_chem_comp_bond.comp_id
+_chem_comp_bond.atom_id_1
+_chem_comp_bond.atom_id_2
+_chem_comp_bond.value_order
+ALA N CA sing
+ALA N H sing
+GLY N CA sing
+GLY N H sing
+loop_
+_struct_conf.id
+_struct_conf.conf_type_id
+_struct_conf.beg_label_asym_id
+_struct_conf.beg_auth_asym_id
+_struct_conf.beg_label_seq_id
+_struct_conf.beg_auth_seq_id
+_struct_conf.pdbx_beg_PDB_ins_code
+_struct_conf.end_label_asym_id
+_struct_conf.end_auth_asym_id
+_struct_conf.end_label_seq_id
+_struct_conf.end_auth_seq_id
+_struct_conf.pdbx_end_PDB_ins_code
+h1 HELX_P A X 1 1 ? A X 2 2 ?
+#

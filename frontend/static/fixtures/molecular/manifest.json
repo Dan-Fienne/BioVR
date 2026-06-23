@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "path": "pdb/mixed_complex.pdb",
+      "format": "pdb",
+      "purpose": "protein, DNA, ligand, ion, water, altLoc, CONECT, HELIX",
+      "expected": {
+        "models": 1,
+        "minimumAtoms": 20,
+        "proteinChains": 1,
+        "dnaChains": 1,
+        "ligands": 1,
+        "waters": 1,
+        "ions": 1
+      }
+    },
+    {
+      "path": "pdb/multiple_models.pdb",
+      "format": "pdb",
+      "purpose": "multiple PDB MODEL records",
+      "expected": {
+        "models": 2,
+        "atomsPerModel": 2
+      }
+    },
+    {
+      "path": "pdb/invalid_coordinate.pdb",
+      "format": "pdb",
+      "purpose": "invalid coordinate diagnostic and no silent zero substitution",
+      "expected": {
+        "importFails": true
+      }
+    },
+    {
+      "path": "mmcif/mixed_complex.cif",
+      "format": "mmcif",
+      "purpose": "auth/label identifiers, DNA, ligand, water, altLoc, struct_conn, struct_conf",
+      "expected": {
+        "models": 1,
+        "minimumAtoms": 11,
+        "proteinChains": 1,
+        "dnaChains": 1
+      }
+    },
+    {
+      "path": "mmcif/multiple_models.cif",
+      "format": "mmcif",
+      "purpose": "non-sequential source model numbers mapped to stable model ordinals",
+      "expected": {
+        "models": 2,
+        "atomsPerModel": 2
+      }
+    },
+    {
+      "path": "pdb/insertion_codes.pdb",
+      "format": "pdb",
+      "purpose": "residue insertion-code identity separation",
+      "expected": {
+        "models": 1,
+        "components": 2
+      }
+    },
+    {
+      "path": "mmcif/rna_and_ion.cif",
+      "format": "mmcif",
+      "purpose": "RNA classification, ion retention, semicolon multiline metadata",
+      "expected": {
+        "models": 1,
+        "rnaChains": 1,
+        "ions": 1
+      }
+    },
+    {
+      "path": "pdb/connectivity_records.pdb",
+      "format": "pdb",
+      "purpose": "PDB SSBOND, LINK, ANISOU and TER segment preservation",
+      "expected": {
+        "models": 1,
+        "chains": 3,
+        "explicitBonds": 2,
+        "anisou": true
+      }
+    },
+    {
+      "path": "pdb/high_fidelity_cartoon.pdb",
+      "format": "pdb",
+      "purpose": "high-fidelity helix, sheet and loop cartoon visual validation",
+      "expected": {
+        "models": 1,
+        "proteinChains": 1,
+        "minimumAtoms": 36,
+        "secondaryStructures": 2
+      }
+    },
+    {
+      "path": "pdb/secondary_inference.pdb",
+      "format": "pdb",
+      "purpose": "protein cartoon secondary-structure inference when HELIX/SHEET annotations are absent",
+      "expected": {
+        "models": 1,
+        "proteinChains": 1,
+        "components": 14,
+        "secondaryStructures": 0,
+        "visualInference": true,
+        "minimumInferredResidues": 3
+      }
+    },
+    {
+      "path": "mmcif/secondary_auth_collision.cif",
+      "format": "mmcif",
+      "purpose": "secondary structure resolution when polymer and non-polymer chains share an author chain ID",
+      "expected": {
+        "models": 1,
+        "proteinChains": 1,
+        "ligands": 1,
+        "secondaryStructures": 1,
+        "diagnosticsMaximum": 8
+      }
+    },
+    {
+      "path": "pdb/cartoon_frame_hardening.pdb",
+      "format": "pdb",
+      "purpose": "chain-global cartoon frames, carbonyl orientation turnover, missing-carbonyl transport, single-residue loop and hard beta-arrow normals",
+      "expected": {
+        "models": 1,
+        "proteinChains": 1,
+        "minimumAtoms": 47,
+        "secondaryStructures": 2,
+        "naturalOrientation": true,
+        "transportFallback": true,
+        "singleResidueLoop": true
+      }
+    },
+    {
+      "path": "pdb/nucleic_cartoon.pdb",
+      "format": "pdb",
+      "purpose": "two-chain B-DNA rail continuity, deposited base-ring planes, anti-parallel strand order and nucleotide-level picking",
+      "expected": {
+        "models": 1,
+        "dnaChains": 2,
+        "nucleotides": 24,
+        "minimumAtoms": 340,
+        "depositedBasePlanes": true,
+        "antiParallel": true
+      }
+    }
+  ]
+}
